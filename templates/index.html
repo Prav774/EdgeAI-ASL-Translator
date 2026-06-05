@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ISL Translator — Edge AI</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>🤟 Indian Sign Language Translator</h1>
+    <p class="subtitle">Real-time gesture recognition · Edge AI · Offline TTS</p>
+  </header>
+
+  <main class="grid">
+    <section class="card video-card">
+      <div class="video-wrap">
+        <img id="video" src="{{ url_for('video_feed') }}" alt="Webcam stream" />
+        <div class="overlay">
+          <div class="sign-pill">
+            <span class="label">Sign</span>
+            <span id="current-sign">—</span>
+          </div>
+          <div class="conf-pill">
+            <span class="label">Confidence</span>
+            <div class="bar"><div id="conf-bar"></div></div>
+            <span id="conf-text">0%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button id="btn-start"  class="btn primary">▶ Start Camera</button>
+        <button id="btn-stop"   class="btn">⏹ Stop Camera</button>
+        <button id="btn-append" class="btn">➕ Add Sign</button>
+        <button id="btn-del"    class="btn">⌫ Delete</button>
+        <button id="btn-clear"  class="btn danger">🗑 Clear</button>
+        <button id="btn-speak"  class="btn accent">🔊 Speak</button>
+      </div>
+    </section>
+
+    <section class="card sentence-card">
+      <h2>Sentence Builder</h2>
+      <div id="sentence" class="sentence">Your translated text will appear here…</div>
+      <p class="hint">Hold a sign steady for ~1 second to auto-add it, or press <b>Add Sign</b>.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Built with Flask · MediaPipe · TensorFlow · pyttsx3</p>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
